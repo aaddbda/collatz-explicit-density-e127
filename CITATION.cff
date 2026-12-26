@@ -5,6 +5,14 @@ version: 1.0.0
 date-released: 2026-12-26
 license: Apache-2.0
 repository-code: "https://github.com/aaddbda/collatz-explicit-density-e127"
+doi: 10.5281/zenodo.25653636
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25653636"
+    description: "Zenodo Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25653637"
+    description: "Zenodo Version DOI (v1.0.0)"
 authors:
   - family-names: Ke
     given-names: Wangchaohong
