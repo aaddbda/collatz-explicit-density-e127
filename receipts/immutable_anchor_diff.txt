@@ -1,0 +1,7 @@
+=== git diff c2e1f71e5ac8f54292d633cda70d23853c4e2c42 -- Challenge/Basic.lean Comparator/comparator.json lakefile.toml ===
+=== END DIFF (0 bytes expected) ===
+
+=== SHA-256 of immutable trust anchors ===
+426365111798051010bddded03d2868f2aaa3f7ab04379eb5f45726bc2c07924  Challenge/Basic.lean
+fba8cb77a8ed3f7d20d2478e442aab636d069bea4930219c3a7644ac8f2a9a33  Comparator/comparator.json
+70a5a20b0559ab89fd74d890551d392d34df1ccc0d5e023bd5a5aac4920d6568  lakefile.toml

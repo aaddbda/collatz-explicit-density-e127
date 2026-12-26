@@ -1,0 +1,15 @@
+=== Static scan: sorry / admit / native_decide / custom axiom ===
+--- CollatzPosDens/ & Solution/ ---
+/home/canary/antigravity/external/CollatzPositiveDensity-E127/CollatzPosDens/Case3/C3H17BridgeValues.lean:10:/-! The eight low closing rows admit the joint packet and white-bridge cost. -/
+--- ^\s*axiom\s+ in CollatzPosDens/ & Solution/ ---
+(no matches)
+
+=== E127 worktree status ===
+branch: improve-tower-e127
+head: 979c26c feat: M1 recursive smooth-ramp white bridge (delta=1/80) lowering tower exponent to E_tow = 127
+status: 
+
+=== E146 worktree isolation check ===
+branch: improve-tower-e146
+head: 6c16177 fix: restore Challenge/Basic.lean, add Challenge/E146 + dominance lemma, update formalization.yaml/README
+status: 

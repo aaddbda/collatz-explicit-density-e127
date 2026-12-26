@@ -1,0 +1,18 @@
+Resolving dependencies
+Building Challenge.Basic
+⣾ [0/0] Running job computation⣷ [189/203] Running Aesop.Util.UnionFind (+ 5 more)⣯ [506/517] Running Mathlib.Tactic.Set (+ 7 more)⣟ [763/784] Running Mathlib.Order.Directed (+ 4 more)⡿ [1066/1076] Running Mathlib.Algebra.Group.Action.End (+ 5 more)⢿ [1361/1367] Running Mathlib.Order.Filter.Defs (+ 3 more)⣻ [1616/1626] Running Mathlib.Topology.Order.Bornology (+ 4 more)⣽ [1883/1896] Running Mathlib.Algebra.Order.Monoid.Submonoid (+ 3 more)⚠ [2038/2038] Replayed Challenge.Basic
+warning: Challenge/Basic.lean:31:8: declaration uses `sorry`
+warning: Challenge/Basic.lean:45:8: declaration uses `sorry`
+warning: Challenge/Basic.lean:63:8: declaration uses `sorry`
+warning: Challenge/Basic.lean:75:8: declaration uses `sorry`
+Build completed successfully (2038 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, positive_density_collatz_reaches_one, positive_density_collatz_and_collatzAccel_reaches_one, positive_density_collatz_and_collatzAccel_reaches_of_coprime_six, positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge.Basic
+Building Solution.Basic
+⣾ [0/0] Running job computation⣷ [737/737] Running job computation (+ 0 more)⣯ [1433/1437] Running Mathlib.Topology.Closure (+ 1 more)⣟ [2060/2075] Running CollatzPosDens.Maps.Word (+ 4 more)⡿ [2319/2341] Running CollatzPosDens.Maps.AffineIdentity (+ 4 more)⢿ [2609/2616] Running CollatzPosDens.Mixing.MxShPartialSumsOffset (+ 4 more)⣻ [2849/2859] Running Mathlib.RingTheory.SimpleModule.Basic (+ 3 more)⣽ [3090/3104] Running Mathlib.SetTheory.Cardinal.Rat (+ 3 more)⣾ [3354/3359] Running Mathlib.RingTheory.SurjectiveOnStalks (+ 2 more)⣷ [3636/3652] Running Mathlib.RingTheory.RootsOfUnity.EnoughRootsOfUnity (+ 4 more)⣯ [3962/3970] Running Mathlib.Data.Fin.Tuple.Take (+ 2 more)⣟ [4152/4159] Running CollatzPosDens.Case3.C3M1DataRowCheck07 (+ 7 more)⡿ [4453/4455] Running CollatzPosDens.Main.MainJoint (+ 0 more)Build completed successfully (4455 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, positive_density_collatz_reaches_one, positive_density_collatz_and_collatzAccel_reaches_one, positive_density_collatz_and_collatzAccel_reaches_of_coprime_six, positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution.Basic
+Running nanoda kernel on solution
+Nanoda num_threads=24
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!

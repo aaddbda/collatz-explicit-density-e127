@@ -1,0 +1,40 @@
+name: check
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sha256sum -c SHA256SUMS.txt
+  numerical:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: g++ -O3 -std=c++17 -pthread scripts/round52_m1_verify.cpp -o /tmp/round52_m1_verify && /tmp/round52_m1_verify
+      - run: python3 scripts/round52_e127_constants.py --check
+  patch-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify immutable trust anchors untouched & zero unsafe/native_decide/custom axioms
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          patch = pathlib.Path("patch/0001-e127-m1-smooth-ramp-full.diff").read_text(encoding="utf-8")
+          for line in patch.splitlines():
+              if line.startswith("diff --git "):
+                  for anchor in ("Challenge/Basic.lean", "Comparator/comparator.json", "lakefile.toml"):
+                      assert anchor not in line, f"Anchor touched: {line}"
+          bad = re.compile(r"\b(native_decide|admit|unsafe|implemented_by)\b")
+          axiom_re = re.compile(r"^\+\s*axiom\s+")
+          for i, line in enumerate(patch.splitlines(), 1):
+              if line.startswith("+") and not line.startswith("+++"):
+                  assert not bad.search(line), f"Forbidden token at line {i}: {line}"
+                  assert not axiom_re.match(line), f"Custom axiom at line {i}: {line}"
+          print("PATCH_HYGIENE_OK")
+          PY

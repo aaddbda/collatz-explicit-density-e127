@@ -1,0 +1,13 @@
+{
+    "challenge_module": "Challenge.E127",
+    "solution_module": "Solution.E127",
+    "theorem_names": [
+        "collatzDensity_lt_e127",
+        "positive_density_collatz_reaches_one_e127",
+        "positive_density_collatz_and_collatzAccel_reaches_one_e127",
+        "positive_density_collatz_and_collatzAccel_reaches_of_coprime_six_e127",
+        "positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd_e127"
+    ],
+    "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+    "enable_nanoda": true
+}

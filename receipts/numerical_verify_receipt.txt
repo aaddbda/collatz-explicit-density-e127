@@ -1,0 +1,16 @@
+=== C++17 M1 Bridge Verification (round52_m1_verify) ===
+checked=120000000 fails=0
+exit_code=0
+
+=== Python Exact Rational Constants Verification (round52_e127_constants.py) ===
+Precomputing exact u tables from DataCosTab...
+Generating exact M1 tables for delta = 1/80...
+stageRate = 178767/1000000 (0.178767), Y_lo = 6267/20 (313.3500), E_hi = 2^-160
+xW_b = 643701/200000 (3.218505), PW_b in (24990731/1e6, 24990732/1e6), ccont_b = 127466117/2500000
+Best schedule: K=[2500, 625, 9000], Rm=112, Dsc_bits=57, slack=0.000885
+Seed constants: cap_denom=75, d_wd=59, K_wd=9502, wd_total=38104, H_hist=199
+SUCCESS!! N_* = 7353, E_tow = 127, (800+317q_*)/(200*2^127) = 0.92611900
+q_* = 99413869197830189381238968578504142943
+tail_main_rat = 0.85194760, gap_to_6_7 = 0.00519526
+Saved /home/canary/antigravity/scripts/round52_e127_constants.json
+exit_code=0

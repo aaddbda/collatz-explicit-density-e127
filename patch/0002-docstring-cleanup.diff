@@ -1,0 +1,86 @@
+diff --git a/CollatzPosDens/Mixing/MxBootDominate.lean b/CollatzPosDens/Mixing/MxBootDominate.lean
+index 56658b2..13f62e6 100644
+--- a/CollatzPosDens/Mixing/MxBootDominate.lean
++++ b/CollatzPosDens/Mixing/MxBootDominate.lean
+@@ -15,8 +15,8 @@ For every Fourier index `ι` and every real `x ≥ 1`, the local profile `Q_ι`
+ (`CollatzPosDens.mxShLocal ι`) is at most the exact chained profile `𝔐^ex_ι`
+ (`CollatzPosDens.mxExactProfile ι`).
+ 
+-With `c = c_bt = 1079/1000`, `a = a_mx(ι)`, which is `18693/10000` or `29/20` and so lies in
+-`(0, 2]`, and `z = c ^ a`, one has `1 < z ≤ c ^ 2 < 2`, hence `u_ι = 1/(z-1) ≥ 1`, `v_ι ≥ 0` and
++With `c = c_bt = 1079/1000`, `a = a_mx(ι)`, which is `18693/10000` or `9/4` and so lies in
++`(0, 3)`, and `z = c ^ a`, one has `1 < z ≤ c ^ 3 < 2`, hence `u_ι = 1/(z-1) ≥ 1`, `v_ι ≥ 0` and
+ `w_b = 15/(c^2-1) ≥ 15`; then
+ $$\mathfrak M^{\mathrm{ex}}_\iota(x) - Q_\iota(x) = 18 B_{\mathrm F}(\iota)\, x^{-a}
+   \bigl((u_\iota - 1)\log x + v_\iota\bigr) + (w_{\mathrm b} - 15) x^{-2} \ge 0.$$
+@@ -32,7 +32,7 @@ $$\mathfrak M^{\mathrm{ex}}_\iota(x) - Q_\iota(x) = 18 B_{\mathrm F}(\iota)\, x^
+ namespace CollatzPosDens
+ 
+ /-- The logarithmic coefficient of the exact chained profile is at least `1`:
+-`1 ≤ u_ι = 1/(c_bt ^ a_mx(ι) - 1)`, since `1 < c_bt ^ a_mx(ι) ≤ c_bt ^ 2 < 2`. -/
++`1 ≤ u_ι = 1/(c_bt ^ a_mx(ι) - 1)`, since `1 < c_bt ^ a_mx(ι) ≤ c_bt ^ 3 < 2`. -/
+ theorem one_le_bootU (ι : FIndex) : 1 ≤ bootU ι := by
+   have hc1 : (1 : ℝ) ≤ bootChainRatio := by exact_mod_cast one_lt_bootChainRatio.le
+   have ha : (amix ι : ℝ) ≤ 3 := by exact_mod_cast (amix_lt_three ι).le
+diff --git a/CollatzPosDens/Recipe/PhEndpointDensityLe.lean b/CollatzPosDens/Recipe/PhEndpointDensityLe.lean
+index 32b1cb9..1b3c6b6 100644
+--- a/CollatzPosDens/Recipe/PhEndpointDensityLe.lean
++++ b/CollatzPosDens/Recipe/PhEndpointDensityLe.lean
+@@ -15,17 +15,20 @@ public import CollatzPosDens.Recipe.TowerExp
+ /-!
+ # The endpoint density in terms of the tower constant
+ 
+-The endpoint density `c_end(t) = 1 / (t ^ (25/11) · 2 ^ 2 ^ 2 ^ 136)` is a real number, where
+-`25/11 = κ_t` is the target exponent and the real number `2 ^ 2 ^ 2 ^ 136` is a natural-number
+-power of the real `2`. That power is the image in `ℝ` of the natural number
+-`D_A = tow_3(E_tow) = 2 ^ 2 ^ 2 ^ E_tow`, the tower constant, with tower exponent `E_tow = 136`,
+-since the cast `ℕ → ℝ` preserves powers. Hence `c_end(t) = 1 / (t ^ κ_t · D_A)`, and in
+-particular `c_end(t) ≤ 1 / (t ^ κ_t · D_A)`.
++The sharpened endpoint density `c₁₂₇(t) = 1 / (t ^ (25/11) · 2 ^ 2 ^ 2 ^ 127)` is a real number,
++where `25/11 = κ_t` is the target exponent and the real number `2 ^ 2 ^ 2 ^ 127` is a
++natural-number power of the real `2`. That power is the image in `ℝ` of the natural number
++`D_A = tow_3(E_tow) = 2 ^ 2 ^ 2 ^ E_tow`, the tower constant, with tower exponent `E_tow = 127`,
++since the cast `ℕ → ℝ` preserves powers. Hence `c₁₂₇(t) = 1 / (t ^ κ_t · D_A)`, and in particular
++`c₁₂₇(t) ≤ 1 / (t ^ κ_t · D_A)`; monotonicity in the tower exponent recovers the `E135`, `E136`,
++and baseline `E163` endpoint bounds directly.
+ 
+ ## Main results
+ 
+-* `CollatzPosDens.collatzDensityDep_eq`: `c_end(t) = 1 / (t ^ κ_t · D_A)`.
+-* `CollatzPosDens.collatzDensityDep_le`: `c_end(t) ≤ 1 / (t ^ κ_t · D_A)`.
++* `CollatzPosDens.collatzDensityDepE127_eq`: `c₁₂₇(t) = 1 / (t ^ κ_t · D_A)`.
++* `CollatzPosDens.collatzDensityDepE127_le`: `c₁₂₇(t) ≤ 1 / (t ^ κ_t · D_A)`.
++* `CollatzPosDens.collatzDensity_lt_e127`: `1 / 2 ^ 2 ^ 2 ^ 163 < 1 / 2 ^ 2 ^ 2 ^ 127`.
++* `CollatzPosDens.collatzDensityDep_le`: baseline `E163` endpoint bound via `E136 → E135 → E127`.
+ 
+ ## Implementation notes
+ 
+diff --git a/CollatzPosDens/Transfer/S02Amix.lean b/CollatzPosDens/Transfer/S02Amix.lean
+index 2521b01..c2381b4 100644
+--- a/CollatzPosDens/Transfer/S02Amix.lean
++++ b/CollatzPosDens/Transfer/S02Amix.lean
+@@ -12,7 +12,7 @@ public import CollatzPosDens.Transfer.S02Aexp
+ 
+ For each Fourier parameter index `ι ∈ 𝔍 = {o, b}`, the profile exponent is the rational constant
+ `a_mx(ι) := A_*(ι) - 1/4`, where `A_*(ι)` is the decay exponent `CollatzPosDens.Aexp`. Its values
+-are `a_mx(o) = 18693/10000` and `a_mx(b) = 199/100`. It is the exponent of the propagation mixing
++are `a_mx(o) = 18693/10000` and `a_mx(b) = 9/4`. It is the exponent of the propagation mixing
+ profile of the parameter set `ι`.
+ 
+ ## Main definitions
+@@ -22,11 +22,12 @@ profile of the parameter set `ι`.
+ ## Main results
+ 
+ * `CollatzPosDens.amix_o`, `CollatzPosDens.amix_b`: the values `a_mx(o) = 18693/10000` and
+-  `a_mx(b) = 199/100`.
++  `a_mx(b) = 9/4`.
+ * `CollatzPosDens.amix_cast_o`, `CollatzPosDens.amix_cast_b`: the same values cast into any
+   division ring of characteristic zero, e.g. `ℝ`.
+-* `CollatzPosDens.amix_pos`, `CollatzPosDens.one_lt_amix`, `CollatzPosDens.amix_lt_two`,
+-  `CollatzPosDens.amix_lt_Aexp`: the bounds `0 < 1 < a_mx(ι) < 2` and `a_mx(ι) < A_*(ι)`.
++* `CollatzPosDens.amix_pos`, `CollatzPosDens.one_lt_amix`, `CollatzPosDens.amix_lt_two_o`,
++  `CollatzPosDens.amix_lt_three`, `CollatzPosDens.two_lt_amix_b`, `CollatzPosDens.amix_lt_Aexp`:
++  the bounds `0 < 1 < a_mx(ι) < 3`, `a_mx(o) < 2 < a_mx(b)`, and `a_mx(ι) < A_*(ι)`.
+ 
+ ## References
+ 

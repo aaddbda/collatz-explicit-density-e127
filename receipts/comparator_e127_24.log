@@ -1,0 +1,19 @@
+Resolving dependencies
+Building Challenge.E127
+⣾ [0/0] Running job computation⣷ [658/665] Running Mathlib.Order.SymmDiff (+ 1 more)⣯ [1388/1389] Running Mathlib.Algebra.QuadraticDiscriminant (+ 1 more)⣟ [2038/2038] Running Challenge.E127 (+ 0 more)⡿ [2038/2038] Running Challenge.E127 (+ 0 more)⢿ [2038/2038] Running Challenge.E127 (+ 0 more)⣻ [2038/2038] Running Challenge.E127 (+ 0 more)⣽ [2038/2038] Running Challenge.E127 (+ 0 more)⣾ [2038/2038] Running Challenge.E127 (+ 0 more)⣷ [2038/2038] Running Challenge.E127 (+ 0 more)⣯ [2038/2038] Running Challenge.E127 (+ 0 more)⚠ [2038/2038] Built Challenge.E127
+warning: Challenge/E127.lean:60:8: declaration uses `sorry`
+warning: Challenge/E127.lean:65:8: declaration uses `sorry`
+warning: Challenge/E127.lean:73:8: declaration uses `sorry`
+warning: Challenge/E127.lean:83:8: declaration uses `sorry`
+warning: Challenge/E127.lean:95:8: declaration uses `sorry`
+Build completed successfully (2038 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, collatzDensity_lt_e127, positive_density_collatz_reaches_one_e127, positive_density_collatz_and_collatzAccel_reaches_one_e127, positive_density_collatz_and_collatzAccel_reaches_of_coprime_six_e127, positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd_e127, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge.E127
+Building Solution.E127
+⣾ [0/0] Running job computation⣷ [696/698] Running Mathlib.Algebra.Order.Monoid.OrderDual (+ 2 more)⣯ [1418/1418] Running job computation (+ 0 more)⣟ [2090/2090] Running job computation (+ 0 more)⡿ [2755/2755] Running job computation (+ 0 more)⢿ [3399/3400] Running Mathlib.CategoryTheory.Functor.ReflectsIso.Basic (+ 1 more)⣻ [4076/4077] Running CollatzPosDens.Case3.C3H17ValuesDataRowSpecA (+ 1 more)Build completed successfully (4456 jobs).
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, collatzDensity_lt_e127, positive_density_collatz_reaches_one_e127, positive_density_collatz_and_collatzAccel_reaches_one_e127, positive_density_collatz_and_collatzAccel_reaches_of_coprime_six_e127, positive_density_collatz_and_collatzAccel_reaches_of_not_three_dvd_e127, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution.E127
+Running nanoda kernel on solution
+Nanoda num_threads=24
+nanoda kernel accepts the solution
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
